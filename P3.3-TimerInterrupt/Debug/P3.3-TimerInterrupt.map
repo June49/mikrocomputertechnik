@@ -1,0 +1,657 @@
+******************************************************************************
+                  TI ARM Linker PC v20.2.6                     
+******************************************************************************
+>> Linked Fri May 29 04:19:03 2026
+
+OUTPUT FILE NAME:   <P3.3-TimerInterrupt.out>
+ENTRY POINT SYMBOL: "resetISR"  address: 01003a85
+
+
+MEMORY CONFIGURATION
+
+         name            origin    length      used     unused   attr    fill
+----------------------  --------  ---------  --------  --------  ----  --------
+  FLASH_HDR             01000000   000007ff  0000000c  000007f3  R  X
+  FLASH                 01000800   000ff800  00003b42  000fbcbe  R  X
+  SRAM                  20000000   00040000  00001b5e  0003e4a2  RW X
+
+
+SEGMENT ALLOCATION MAP
+
+run origin  load origin   length   init length attrs members
+----------  ----------- ---------- ----------- ----- -------
+01000000    01000000    0000000c   0000000c    r--
+  01000000    01000000    0000000c   0000000c    r-- .dbghdr
+01000800    01000800    00003b48   00003b48    r-x
+  01000800    01000800    00000040   00000040    r-- .resetVecs
+  01000840    01000840    00003506   00003506    r-x .text
+  01003d48    01003d48    000005ac   000005ac    r-- .const
+  010042f8    010042f8    00000050   00000050    r-- .cinit
+2000030c    2000030c    00000432   00000000    rw-
+  2000030c    2000030c    00000432   00000000    rw- .data
+20000800    20000800    00000420   00000000    rw-
+  20000800    20000800    00000420   00000000    rw- .bss
+2003f000    2003f000    00001000   00000000    rw-
+  2003f000    2003f000    00001000   00000000    rw- .stack
+
+
+SECTION ALLOCATION MAP
+
+ output                                  attributes/
+section   page    origin      length       input sections
+--------  ----  ----------  ----------   ----------------
+.dbghdr    0    01000000    0000000c     
+                  01000000    0000000c     system.obj (.dbghdr:retain)
+
+.resetVecs 
+*          0    01000800    00000040     
+                  01000800    00000040     startup.obj (.resetVecs:retain)
+
+.text      0    01000840    00003506     
+                  01000840    00000a4e     rtsv7M4_T_le_eabi.lib : _printfi.c.obj (.text:__TI_printfi)
+                  0100128e    00000002                           : _lock.c.obj (.text:_nop)
+                  01001290    0000042c     prcm.obj (.text:PRCMCC3200MCUInit)
+                  010016bc    00000268     rtsv7M4_T_le_eabi.lib : _printfi.c.obj (.text:_pconv_a)
+                  01001924    00000200     pin.obj (.text:Pin_Init)
+                  01001b24    000001cc     rtsv7M4_T_le_eabi.lib : _printfi.c.obj (.text:_pconv_g)
+                  01001cf0    000001b6                           : fd_add_t2.asm.obj (.text)
+                  01001ea6    00000002     startup.obj (.text:busFaultHandler)
+                  01001ea8    0000013c     rtsv7M4_T_le_eabi.lib : _printfi.c.obj (.text:_pconv_e)
+                  01001fe4    00000136                           : fd_div_t2.asm.obj (.text)
+                  0100211a    00000002     startup.obj (.text:defaultHandler)
+                  0100211c    00000120     rtsv7M4_T_le_eabi.lib : _printfi.c.obj (.text:fcvt)
+                  0100223c    00000118     system.obj (.text:System_Init)
+                  01002354    000000fc     rtsv7M4_T_le_eabi.lib : fd_mul_t2.asm.obj (.text)
+                  01002450    000000f4     spi.obj (.text:Spi_TransferPollingExt)
+                  01002544    000000d0     rtsv7M4_T_le_eabi.lib : s_scalbn.c.obj (.text:scalbn)
+                  01002614    000000b1                           : _printfi.c.obj (.text:_ltostr)
+                  010026c5    00000001     --HOLE-- [fill = 0]
+                  010026c6    00000002     startup.obj (.text:faultISR)
+                  010026c8    000000a8     interrupt.obj (.text:IntEnable)
+                  01002770    0000009c     rtsv7M4_T_le_eabi.lib : memcpy_t2.asm.obj (.text)
+                  0100280c    00000096                           : ull_div_t2.asm.obj (.text)
+                  010028a2    00000002     startup.obj (.text:nmiISR)
+                  010028a4    00000090     main.obj (.text:main)
+                  01002934    0000008c     timer.obj (.text:Timer_Init)
+                  010029c0    00000088     pin.obj (.text:PinConfigSet)
+                  01002a48    00000086     rtsv7M4_T_le_eabi.lib : fd_cmp_t2.asm.obj (.text:__aeabi_cdcmple)
+                  01002ace    00000086                           : fd_cmp_t2.asm.obj (.text:__aeabi_cdrcmple)
+                  01002b54    00000084     display.obj (.text:Display_PutChar)
+                  01002bd8    0000007b     power.obj (.text:Power_ClockEnable)
+                  01002c53    00000001     --HOLE-- [fill = 0]
+                  01002c54    0000007a     rtsv7M4_T_le_eabi.lib : memset_t2.asm.obj (.text)
+                  01002cce    0000006e                           : _printfi.c.obj (.text:_mcpy)
+                  01002d3c    0000006c     display.obj (.text:Display_Update)
+                  01002da8    0000006a     prcm.obj (.text:PRCMRTCSet)
+                  01002e12    00000068     rtsv7M4_T_le_eabi.lib : copy_decompress_lzss.c.obj (.text:decompress:lzss:__TI_decompress_lzss)
+                  01002e7a    00000002                           : div0.asm.obj (.text)
+                  01002e7c    00000068                           : printf.c.obj (.text:printf)
+                  01002ee4    00000064     power.obj (.text:Power_FindPrcmBase)
+                  01002f48    00000060     prcm.obj (.text:PRCMSysResetCauseGet)
+                  01002fa8    0000005c     rtsv7M4_T_le_eabi.lib : s_frexp.c.obj (.text:frexp)
+                  01003004    00000058     prcm.obj (.text:PRCMPeripheralReset)
+                  0100305c    00000056     rtsv7M4_T_le_eabi.lib : _printfi.c.obj (.text:_pconv_f)
+                  010030b2    00000054                           : _ltoa.c.obj (.text:__TI_ltoa)
+                  01003106    00000052                           : _printfi.c.obj (.text:_ecpy)
+                  01003158    00000050     prcm.obj (.text:PRCMSlowClkCtrGet)
+                  010031a8    0000004c     rtsv7M4_T_le_eabi.lib : atoi.c.obj (.text:atoi)
+                  010031f4    00000048     display.obj (.text:Display_SetCursor)
+                  0100323c    00000048     prcm.obj (.text:PRCMPeripheralClkEnable)
+                  01003284    00000048     startup.obj (.text:initVectors)
+                  010032cc    00000048     rtsv7M4_T_le_eabi.lib : fd_toi_t2.asm.obj (.text)
+                  01003314    00000044                           : autoinit.c.obj (.text:__TI_auto_init_nobinit_nopinit:__TI_auto_init_nobinit_nopinit)
+                  01003358    00000042     display.obj (.text:Display_Printf)
+                  0100339a    00000002     --HOLE-- [fill = 0]
+                  0100339c    00000040     pin.obj (.text:PinModeSet)
+                  010033dc    00000040     spi.obj (.text:Spi_TransferExt)
+                  0100341c    00000040     timer.obj (.text:Timer_Start)
+                  0100345c    00000040     rtsv7M4_T_le_eabi.lib : vsnprintf.c.obj (.text:vsnprintf)
+                  0100349c    0000003e                           : _printfi.c.obj (.text:_fcpy)
+                  010034da    00000002     --HOLE-- [fill = 0]
+                  010034dc    0000003c     pin.obj (.text:Pin_SetOutputHigh)
+                  01003518    0000003c     pin.obj (.text:Pin_SetOutputLow)
+                  01003554    00000038     timer.obj (.text:Timer_ClearOverflowFlag)
+                  0100358c    00000038     timer.obj (.text:Timer_EnableOverflowIrq)
+                  010035c4    00000036     gpio.obj (.text:GPIODirModeSet)
+                  010035fa    00000002     --HOLE-- [fill = 0]
+                  010035fc    00000034     prcm.obj (.text:PRCMPeripheralStatusGet)
+                  01003630    00000034     pin.obj (.text:PinModeGet)
+                  01003664    00000034     spi.obj (.text:Spi_GetHandle)
+                  01003698    00000030     pin.obj (.text:PinHysteresisSet)
+                  010036c8    00000030     prcm.obj (.text:RTCU16MSecRegWrite)
+                  010036f8    00000030     rtsv7M4_T_le_eabi.lib : vsnprintf.c.obj (.text:_outs)
+                  01003728    00000030     uart.obj (.text:fputs)
+                  01003758    0000002e     rtsv7M4_T_le_eabi.lib : i_tofd_t2.asm.obj (.text)
+                  01003786    00000002     --HOLE-- [fill = 0]
+                  01003788    0000002c     system.obj (.text:Dma_Init)
+                  010037b4    0000002a     timer.obj (.text:TimerLoadSet)
+                  010037de    00000002     --HOLE-- [fill = 0]
+                  010037e0    00000028     main.obj (.text:Blink)
+                  01003808    00000028     prcm.obj (.text:IsRTCUsed)
+                  01003830    00000028     prcm.obj (.text:PRCMPeripheralClkDisable)
+                  01003858    00000028     main.obj (.text:WechselD1)
+                  01003880    00000026     spi.obj (.text:Spi_GetByteCount)
+                  010038a6    00000002     --HOLE-- [fill = 0]
+                  010038a8    00000024     prcm.obj (.text:RTCUseSet)
+                  010038cc    00000024     rtsv7M4_T_le_eabi.lib : boot_cortex_m.c.obj (.text:_c_int00_noargs:_c_int00_noargs)
+                  010038f0    00000022     display.obj (.text:Display_PutString)
+                  01003912    00000022     spi.obj (.text:SPIWordCountSet)
+                  01003934    00000020     display.obj (.text:Display_Write)
+                  01003954    00000020     gpio.obj (.text:GPIOPinWrite)
+                  01003974    00000020     interrupt.obj (.text:IntRegister)
+                  01003994    00000020     spi.obj (.text:SPIDataGet)
+                  010039b4    00000020     system.obj (.text:SysTick_Init)
+                  010039d4    0000001e     spi.obj (.text:SPIDataPut)
+                  010039f2    0000001e     timer.obj (.text:TimerDisable)
+                  01003a10    0000001e     timer.obj (.text:TimerEnable)
+                  01003a2e    0000001e     uart.obj (.text:UARTCharPut)
+                  01003a4c    0000001c     rtsv7M4_T_le_eabi.lib : memccpy.c.obj (.text:memccpy)
+                  01003a68    0000001a     pin.obj (.text:PinTypeTimer)
+                  01003a82    00000002     --HOLE-- [fill = 0]
+                  01003a84    0000001a     startup.obj (.text:resetISR)
+                  01003a9e    00000018     spi.obj (.text:SPICSDisable)
+                  01003ab6    00000018     spi.obj (.text:SPICSEnable)
+                  01003ace    00000018     spi.obj (.text:SPIDisable)
+                  01003ae6    00000018     spi.obj (.text:SPIEnable)
+                  01003afe    00000002     --HOLE-- [fill = 0]
+                  01003b00    00000018     systick.obj (.text:SysTickPeriodSet)
+                  01003b18    00000018     timer.obj (.text:TimerIntEnable)
+                  01003b30    00000018     rtsv7M4_T_le_eabi.lib : vsnprintf.c.obj (.text:_outc)
+                  01003b48    00000018     uart.obj (.text:fputc)
+                  01003b60    00000016     display.obj (.text:Display_WriteCommand)
+                  01003b76    00000016     system.obj (.text:Isr_Register)
+                  01003b8c    00000016     prcm.obj (.text:PRCMHIBRegRead)
+                  01003ba2    00000016     prcm.obj (.text:PRCMHIBRegWrite)
+                  01003bb8    00000016     rtsv7M4_T_le_eabi.lib : strchr.c.obj (.text:strchr)
+                  01003bce    00000014     cpu.obj (.text:CPUcpsid)
+                  01003be2    00000014     cpu.obj (.text:CPUcpsie)
+                  01003bf6    00000002     --HOLE-- [fill = 0]
+                  01003bf8    00000014     interrupt.obj (.text:IntVTableBaseSet)
+                  01003c0c    00000014     pin.obj (.text:PinTypeADC)
+                  01003c20    00000014     prcm.obj (.text:RTCU32SecRegWrite)
+                  01003c34    00000014     rtsv7M4_T_le_eabi.lib : strlen.c.obj (.text:strlen)
+                  01003c48    00000014     udma.obj (.text:uDMAControlBaseSet)
+                  01003c5c    00000012     rtc.obj (.text:Rtc_SetSeconds)
+                  01003c6e    00000012     timer.obj (.text:TimerIntClear)
+                  01003c80    00000012     rtsv7M4_T_le_eabi.lib : wcslen.c.obj (.text:wcslen)
+                  01003c92    00000002     --HOLE-- [fill = 0]
+                  01003c94    00000010     systick.obj (.text:SysTickEnable)
+                  01003ca4    00000010     system.obj (.text:SysTickHandler)
+                  01003cb4    00000010     systick.obj (.text:SysTickIntEnable)
+                  01003cc4    0000000e     main.obj (.text:Timer_Isr)
+                  01003cd2    0000000e     rtsv7M4_T_le_eabi.lib : copy_decompress_none.c.obj (.text:decompress:none:__TI_decompress_none)
+                  01003ce0    0000000c                           : s_copysign.c.obj (.text:copysign)
+                  01003cec    0000000c                           : copy_zero_init.c.obj (.text:decompress:ZI:__TI_zero_init)
+                  01003cf8    0000000c     udma.obj (.text:uDMAEnable)
+                  01003d04    0000000a     interrupt.obj (.text:IntMasterDisable)
+                  01003d0e    0000000a     interrupt.obj (.text:IntMasterEnable)
+                  01003d18    00000008     system.obj (.text:Isr_EnableAll)
+                  01003d20    00000008     prcm.obj (.text:PRCMRTCInUseSet)
+                  01003d28    00000008     rtsv7M4_T_le_eabi.lib : errno.c.obj (.text:__aeabi_errno_addr)
+                  01003d30    00000006     utils.obj (.text:UtilsDelay)
+                  01003d36    00000004     rtsv7M4_T_le_eabi.lib : printf.c.obj (.text:_outc)
+                  01003d3a    00000004                           : printf.c.obj (.text:_outs)
+                  01003d3e    00000004                           : pre_init.c.obj (.text:_system_pre_init)
+                  01003d42    00000004                           : exit.c.obj (.text:abort:abort)
+
+.const     0    01003d48    000005ac     
+                  01003d48    000001e0     display.obj (.const:CGROM)
+                  01003f28    00000101     rtsv7M4_T_le_eabi.lib : ctype.c.obj (.const:.string:_ctypes_)
+                  01004029    00000003     --HOLE-- [fill = 0]
+                  0100402c    00000100     pin.obj (.const:g_ulPinToPadMap)
+                  0100412c    000000b0     power.obj (.const:PeripheralPrcmMapping)
+                  010041dc    000000a8     prcm.obj (.const:PRCM_PeriphRegsList)
+                  01004284    00000021     pin.obj (.const:.string:PinTable)
+                  010042a5    00000003     --HOLE-- [fill = 0]
+                  010042a8    00000018     interrupt.obj (.const:g_pulEnRegs)
+                  010042c0    00000014     pin.obj (.const:GpioBaseAddresses)
+                  010042d4    00000010     timer.obj (.const:TimerBaseAddresses)
+                  010042e4    00000008     spi.obj (.const:SpiBase)
+                  010042ec    00000008     timer.obj (.const:TimerHalves)
+
+.cinit     0    010042f8    00000050     
+                  010042f8    00000026     (.cinit..data.load) [load image, compression = lzss]
+                  0100431e    00000002     --HOLE-- [fill = 0]
+                  01004320    0000000c     (__TI_handler_table)
+                  0100432c    00000004     --HOLE-- [fill = 0]
+                  01004330    00000008     (.cinit..bss.load) [load image, compression = zero_init]
+                  01004338    00000010     (__TI_cinit_table)
+
+.init_array 
+*          0    01000800    00000000     UNINITIALIZED
+
+.ramVecs   0    20000000    0000030c     NOLOAD SECTION
+                  20000000    0000030c     startup.obj (.ramVecs)
+
+.data      0    2000030c    00000432     UNINITIALIZED
+                  2000030c    00000330     display.obj (.data:Display_FrameBuffer)
+                  2000063c    000000f0     rtsv7M4_T_le_eabi.lib : defs.c.obj (.data:_ftable)
+                  2000072c    00000008                           : _lock.c.obj (.data:$O1$$)
+                  20000734    00000004                           : errno.c.obj (.data)
+                  20000738    00000004     system.obj (.data)
+                  2000073c    00000002     main.obj (.data)
+
+.bss       0    20000800    00000420     UNINITIALIZED
+                  20000800    00000400     system.obj (.bss:dmaControlTable)
+                  20000c00    0000000c     spi.obj (.bss:SpiHandle_Gspi)
+                  20000c0c    0000000c     spi.obj (.bss:SpiHandle_Lspi)
+                  20000c18    00000008     display.obj (.bss)
+
+.stack     0    2003f000    00001000     UNINITIALIZED
+                  2003f000    00000004     rtsv7M4_T_le_eabi.lib : boot_cortex_m.c.obj (.stack)
+                  2003f004    00000ffc     --HOLE--
+
+__llvm_prf_cnts 
+*          0    20000000    00000000     UNINITIALIZED
+
+.binit     0    01000000    00000000     
+
+MODULE SUMMARY
+
+       Module                       code    ro data   rw data
+       ------                       ----    -------   -------
+    .\
+       main.obj                     238     0         2      
+    +--+----------------------------+-------+---------+---------+
+       Total:                       238     0         2      
+                                                             
+    .\DriverLib\
+       prcm.obj                     1798    168       0      
+       pin.obj                      346     256       0      
+       interrupt.obj                240     24        0      
+       spi.obj                      192     0         0      
+       timer.obj                    144     0         0      
+       gpio.obj                     86      0         0      
+       systick.obj                  56      0         0      
+       cpu.obj                      40      0         0      
+       udma.obj                     32      0         0      
+       uart.obj                     30      0         0      
+       utils.obj                    6       0         0      
+    +--+----------------------------+-------+---------+---------+
+       Total:                       2970    448       0      
+                                                             
+    .\MicroLib\Src\
+       display.obj                  466     480       824    
+       system.obj                   402     12        1028   
+       startup.obj                  106     64        780    
+       pin.obj                      632     53        0      
+       spi.obj                      398     8         24     
+       power.obj                    223     176       0      
+       timer.obj                    316     24        0      
+       uart.obj                     72      0         0      
+       rtc.obj                      18      0         0      
+    +--+----------------------------+-------+---------+---------+
+       Total:                       2633    817       2656   
+                                                             
+    C:\ti\ccs1200\ccs\tools\compiler\ti-cgt-arm_20.2.6.LTS\lib\rtsv7M4_T_le_eabi.lib
+       _printfi.c.obj               4835    0         0      
+       fd_add_t2.asm.obj            438     0         0      
+       fd_div_t2.asm.obj            310     0         0      
+       fd_cmp_t2.asm.obj            268     0         0      
+       ctype.c.obj                  0       257       0      
+       fd_mul_t2.asm.obj            252     0         0      
+       defs.c.obj                   0       0         240    
+       s_scalbn.c.obj               208     0         0      
+       memcpy_t2.asm.obj            156     0         0      
+       ull_div_t2.asm.obj           150     0         0      
+       vsnprintf.c.obj              136     0         0      
+       memset_t2.asm.obj            122     0         0      
+       printf.c.obj                 112     0         0      
+       copy_decompress_lzss.c.obj   104     0         0      
+       s_frexp.c.obj                92      0         0      
+       _ltoa.c.obj                  84      0         0      
+       atoi.c.obj                   76      0         0      
+       fd_toi_t2.asm.obj            72      0         0      
+       autoinit.c.obj               68      0         0      
+       i_tofd_t2.asm.obj            46      0         0      
+       boot_cortex_m.c.obj          36      0         0      
+       memccpy.c.obj                28      0         0      
+       strchr.c.obj                 22      0         0      
+       strlen.c.obj                 20      0         0      
+       wcslen.c.obj                 18      0         0      
+       copy_decompress_none.c.obj   14      0         0      
+       copy_zero_init.c.obj         12      0         0      
+       errno.c.obj                  8       0         4      
+       s_copysign.c.obj             12      0         0      
+       _lock.c.obj                  2       0         8      
+       exit.c.obj                   4       0         0      
+       pre_init.c.obj               4       0         0      
+       div0.asm.obj                 2       0         0      
+    +--+----------------------------+-------+---------+---------+
+       Total:                       7711    257       252    
+                                                             
+       Stack:                       0       0         4096   
+       Linker Generated:            0       74        0      
+    +--+----------------------------+-------+---------+---------+
+       Grand Total:                 13552   1596      7006   
+
+
+LINKER GENERATED COPY TABLES
+
+__TI_cinit_table @ 01004338 records: 2, size/record: 8, table size: 16
+	.data: load addr=010042f8, load size=00000026 bytes, run addr=2000030c, run size=00000432 bytes, compression=lzss
+	.bss: load addr=01004330, load size=00000008 bytes, run addr=20000800, run size=00000420 bytes, compression=zero_init
+
+
+LINKER GENERATED HANDLER TABLE
+
+__TI_handler_table @ 01004320 records: 3, size/record: 4, table size: 12
+	index: 0, handler: __TI_decompress_lzss
+	index: 1, handler: __TI_decompress_none
+	index: 2, handler: __TI_zero_init
+
+
+GLOBAL SYMBOLS: SORTED ALPHABETICALLY BY Name 
+
+address   name                          
+-------   ----                          
+010037e1  Blink                         
+01000000  Board_debugHeader             
+01003d43  C$$EXIT                       
+01003bcf  CPUcpsid                      
+01003be3  CPUcpsie                      
+01003359  Display_Printf                
+01002b55  Display_PutChar               
+010038f1  Display_PutString             
+010031f5  Display_SetCursor             
+01002d3d  Display_Update                
+01003789  Dma_Init                      
+010035c5  GPIODirModeSet                
+01003955  GPIOPinWrite                  
+010026c9  IntEnable                     
+01003d05  IntMasterDisable              
+01003d0f  IntMasterEnable               
+01003975  IntRegister                   
+01003bf9  IntVTableBaseSet              
+01003d19  Isr_EnableAll                 
+01003b77  Isr_Register                  
+01001291  PRCMCC3200MCUInit             
+01003b8d  PRCMHIBRegRead                
+01003ba3  PRCMHIBRegWrite               
+01003831  PRCMPeripheralClkDisable      
+0100323d  PRCMPeripheralClkEnable       
+01003005  PRCMPeripheralReset           
+010035fd  PRCMPeripheralStatusGet       
+01003d21  PRCMRTCInUseSet               
+01002da9  PRCMRTCSet                    
+01003159  PRCMSlowClkCtrGet             
+01002f49  PRCMSysResetCauseGet          
+0100412c  PeripheralPrcmMapping         
+010029c1  PinConfigSet                  
+01003699  PinHysteresisSet              
+01003631  PinModeGet                    
+0100339d  PinModeSet                    
+01003c0d  PinTypeADC                    
+01003a69  PinTypeTimer                  
+01001925  Pin_Init                      
+010034dd  Pin_SetOutputHigh             
+01003519  Pin_SetOutputLow              
+01002bd9  Power_ClockEnable             
+01003c5d  Rtc_SetSeconds                
+01003a9f  SPICSDisable                  
+01003ab7  SPICSEnable                   
+01003995  SPIDataGet                    
+010039d5  SPIDataPut                    
+01003acf  SPIDisable                    
+01003ae7  SPIEnable                     
+01003913  SPIWordCountSet               
+010033dd  Spi_TransferExt               
+20000738  SysTickCount                  
+01003c95  SysTickEnable                 
+01003ca5  SysTickHandler                
+01003cb5  SysTickIntEnable              
+01003b01  SysTickPeriodSet              
+0100223d  System_Init                   
+010039f3  TimerDisable                  
+01003a11  TimerEnable                   
+01003c6f  TimerIntClear                 
+01003b19  TimerIntEnable                
+010037b5  TimerLoadSet                  
+01003555  Timer_ClearOverflowFlag       
+0100358d  Timer_EnableOverflowIrq       
+01002935  Timer_Init                    
+01003cc5  Timer_Isr                     
+0100341d  Timer_Start                   
+01003a2f  UARTCharPut                   
+01003d31  UtilsDelay                    
+01003859  WechselD1                     
+20040000  __STACK_END                   
+00001000  __STACK_SIZE                  
+01004338  __TI_CINIT_Base               
+01004348  __TI_CINIT_Limit              
+01004320  __TI_Handler_Table_Base       
+0100432c  __TI_Handler_Table_Limit      
+01003315  __TI_auto_init_nobinit_nopinit
+01002e13  __TI_decompress_lzss          
+01003cd3  __TI_decompress_none          
+010030b3  __TI_ltoa                     
+ffffffff  __TI_pprof_out_hndl           
+01000841  __TI_printfi                  
+ffffffff  __TI_prof_data_size           
+ffffffff  __TI_prof_data_start          
+010042f8  __TI_static_base__            
+01003ced  __TI_zero_init                
+01002a49  __aeabi_cdcmpeq               
+01002a49  __aeabi_cdcmple               
+01002acf  __aeabi_cdrcmple              
+010032cd  __aeabi_d2iz                  
+01001cfb  __aeabi_dadd                  
+01001fe5  __aeabi_ddiv                  
+01002355  __aeabi_dmul                  
+01001cf1  __aeabi_dsub                  
+01003d29  __aeabi_errno_addr            
+01003759  __aeabi_i2d                   
+01002e7b  __aeabi_idiv0                 
+01002e7b  __aeabi_ldiv0                 
+01002c55  __aeabi_memclr                
+01002c55  __aeabi_memclr4               
+01002c55  __aeabi_memclr8               
+01002771  __aeabi_memcpy                
+01002771  __aeabi_memcpy4               
+01002771  __aeabi_memcpy8               
+01002c57  __aeabi_memset                
+01002c57  __aeabi_memset4               
+01002c57  __aeabi_memset8               
+0100280d  __aeabi_uldivmod              
+ffffffff  __binit__                     
+ffffffff  __c_args__                    
+UNDEFED   __mpu_init                    
+2003f000  __stack                       
+20000000  __start___llvm_prf_cnts       
+20000000  __stop___llvm_prf_cnts        
+010038cd  _c_int00_noargs               
+01003f28  _ctypes_                      
+2000063c  _ftable                       
+2000072c  _lock                         
+0100128f  _nop                          
+UNDEFED   _system_post_cinit            
+01003d3f  _system_pre_init              
+20000730  _unlock                       
+01003d43  abort                         
+010031a9  atoi                          
+ffffffff  binit                         
+01003ce1  copysign                      
+01003ce1  copysignl                     
+20000734  errno                         
+01003b49  fputc                         
+01003729  fputs                         
+01002fa9  frexp                         
+01002fa9  frexpl                        
+01003285  initVectors                   
+01002545  ldexp                         
+01002545  ldexpl                        
+010028a5  main                          
+01003a4d  memccpy                       
+01002771  memcpy                        
+01002c5d  memset                        
+01002e7d  printf                        
+01003a85  resetISR                      
+01003a98  resetVectorAddr               
+01000800  resetVectors                  
+01002545  scalbn                        
+01002545  scalbnl                       
+01003bb9  strchr                        
+01003c35  strlen                        
+01003c49  uDMAControlBaseSet            
+01003cf9  uDMAEnable                    
+0100345d  vsnprintf                     
+01003c81  wcslen                        
+
+
+GLOBAL SYMBOLS: SORTED BY Symbol Address 
+
+address   name                          
+-------   ----                          
+00001000  __STACK_SIZE                  
+01000000  Board_debugHeader             
+01000800  resetVectors                  
+01000841  __TI_printfi                  
+0100128f  _nop                          
+01001291  PRCMCC3200MCUInit             
+01001925  Pin_Init                      
+01001cf1  __aeabi_dsub                  
+01001cfb  __aeabi_dadd                  
+01001fe5  __aeabi_ddiv                  
+0100223d  System_Init                   
+01002355  __aeabi_dmul                  
+01002545  ldexp                         
+01002545  ldexpl                        
+01002545  scalbn                        
+01002545  scalbnl                       
+010026c9  IntEnable                     
+01002771  __aeabi_memcpy                
+01002771  __aeabi_memcpy4               
+01002771  __aeabi_memcpy8               
+01002771  memcpy                        
+0100280d  __aeabi_uldivmod              
+010028a5  main                          
+01002935  Timer_Init                    
+010029c1  PinConfigSet                  
+01002a49  __aeabi_cdcmpeq               
+01002a49  __aeabi_cdcmple               
+01002acf  __aeabi_cdrcmple              
+01002b55  Display_PutChar               
+01002bd9  Power_ClockEnable             
+01002c55  __aeabi_memclr                
+01002c55  __aeabi_memclr4               
+01002c55  __aeabi_memclr8               
+01002c57  __aeabi_memset                
+01002c57  __aeabi_memset4               
+01002c57  __aeabi_memset8               
+01002c5d  memset                        
+01002d3d  Display_Update                
+01002da9  PRCMRTCSet                    
+01002e13  __TI_decompress_lzss          
+01002e7b  __aeabi_idiv0                 
+01002e7b  __aeabi_ldiv0                 
+01002e7d  printf                        
+01002f49  PRCMSysResetCauseGet          
+01002fa9  frexp                         
+01002fa9  frexpl                        
+01003005  PRCMPeripheralReset           
+010030b3  __TI_ltoa                     
+01003159  PRCMSlowClkCtrGet             
+010031a9  atoi                          
+010031f5  Display_SetCursor             
+0100323d  PRCMPeripheralClkEnable       
+01003285  initVectors                   
+010032cd  __aeabi_d2iz                  
+01003315  __TI_auto_init_nobinit_nopinit
+01003359  Display_Printf                
+0100339d  PinModeSet                    
+010033dd  Spi_TransferExt               
+0100341d  Timer_Start                   
+0100345d  vsnprintf                     
+010034dd  Pin_SetOutputHigh             
+01003519  Pin_SetOutputLow              
+01003555  Timer_ClearOverflowFlag       
+0100358d  Timer_EnableOverflowIrq       
+010035c5  GPIODirModeSet                
+010035fd  PRCMPeripheralStatusGet       
+01003631  PinModeGet                    
+01003699  PinHysteresisSet              
+01003729  fputs                         
+01003759  __aeabi_i2d                   
+01003789  Dma_Init                      
+010037b5  TimerLoadSet                  
+010037e1  Blink                         
+01003831  PRCMPeripheralClkDisable      
+01003859  WechselD1                     
+010038cd  _c_int00_noargs               
+010038f1  Display_PutString             
+01003913  SPIWordCountSet               
+01003955  GPIOPinWrite                  
+01003975  IntRegister                   
+01003995  SPIDataGet                    
+010039d5  SPIDataPut                    
+010039f3  TimerDisable                  
+01003a11  TimerEnable                   
+01003a2f  UARTCharPut                   
+01003a4d  memccpy                       
+01003a69  PinTypeTimer                  
+01003a85  resetISR                      
+01003a98  resetVectorAddr               
+01003a9f  SPICSDisable                  
+01003ab7  SPICSEnable                   
+01003acf  SPIDisable                    
+01003ae7  SPIEnable                     
+01003b01  SysTickPeriodSet              
+01003b19  TimerIntEnable                
+01003b49  fputc                         
+01003b77  Isr_Register                  
+01003b8d  PRCMHIBRegRead                
+01003ba3  PRCMHIBRegWrite               
+01003bb9  strchr                        
+01003bcf  CPUcpsid                      
+01003be3  CPUcpsie                      
+01003bf9  IntVTableBaseSet              
+01003c0d  PinTypeADC                    
+01003c35  strlen                        
+01003c49  uDMAControlBaseSet            
+01003c5d  Rtc_SetSeconds                
+01003c6f  TimerIntClear                 
+01003c81  wcslen                        
+01003c95  SysTickEnable                 
+01003ca5  SysTickHandler                
+01003cb5  SysTickIntEnable              
+01003cc5  Timer_Isr                     
+01003cd3  __TI_decompress_none          
+01003ce1  copysign                      
+01003ce1  copysignl                     
+01003ced  __TI_zero_init                
+01003cf9  uDMAEnable                    
+01003d05  IntMasterDisable              
+01003d0f  IntMasterEnable               
+01003d19  Isr_EnableAll                 
+01003d21  PRCMRTCInUseSet               
+01003d29  __aeabi_errno_addr            
+01003d31  UtilsDelay                    
+01003d3f  _system_pre_init              
+01003d43  C$$EXIT                       
+01003d43  abort                         
+01003f28  _ctypes_                      
+0100412c  PeripheralPrcmMapping         
+010042f8  __TI_static_base__            
+01004320  __TI_Handler_Table_Base       
+0100432c  __TI_Handler_Table_Limit      
+01004338  __TI_CINIT_Base               
+01004348  __TI_CINIT_Limit              
+20000000  __start___llvm_prf_cnts       
+20000000  __stop___llvm_prf_cnts        
+2000063c  _ftable                       
+2000072c  _lock                         
+20000730  _unlock                       
+20000734  errno                         
+20000738  SysTickCount                  
+2003f000  __stack                       
+20040000  __STACK_END                   
+ffffffff  __TI_pprof_out_hndl           
+ffffffff  __TI_prof_data_size           
+ffffffff  __TI_prof_data_start          
+ffffffff  __binit__                     
+ffffffff  __c_args__                    
+ffffffff  binit                         
+UNDEFED   __mpu_init                    
+UNDEFED   _system_post_cinit            
+
+[151 symbols]
